@@ -4,6 +4,14 @@
   "description": "Multi-Agent parallel collaboration protocol and lightweight CLI (worktree lanes, explicit parent-branch chain, status board, SPEC-driven workflow).",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/ysyx2008/SFLanes#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ysyx2008/SFLanes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ysyx2008/SFLanes/issues"
+  },
   "bin": {
     "sfl": "./bin/sfl.mjs",
     "sflanes": "./bin/sfl.mjs"
