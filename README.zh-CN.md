@@ -11,7 +11,7 @@ SFLanes 将实战中反复打磨出来的人机协作协议打包成**零依赖�
 市面上大多数公开的 `AGENTS.md` / `.cursorrules` 只是编码风格清单，而多路 AI 并行开发真正容易翻车的是**工程协作边界**。SFLanes 专门解决这些问题：
 
 - **唯一正文，多工具不漂移**：根目录 `AGENTS.md` 是唯一权威正文；`CLAUDE.md`、`.cursor/rules/sflanes.mdc`、`.github/copilot-instructions.md` 均只做 3 行薄指针，专项流程放 `.agents/skills/` 按需读取。
-- **多路 Worktree + 显式父分支链**：原生 `git worktree` 没有父子关系。SFLanes 用本地 `git config`（`branch.<子分支>.sflanes-parent`）显式记录合入目标，支持嵌套子任务、逐级授权 `--no-ff` 合入，杜绝 AI 猜错分支或越级误合。
+- **多路 Worktree + 显式父分支链**：原生 `git worktree` 没有父子关系。SFLanes 用本地 `git config`（`branch.<子分支>.sflanes-parent`）显式记录合入目标，换电脑或接手队友分支时自动兜底读取远端 PR 的 `base` 分支并缓存回本机，杜绝 AI 猜错分支或越级误合。
 - **AI 原生防覆盖机制**：缺失或空文件直接干净写入；已有非空文件**绝不覆盖，也不往原文件里硬塞注释标记**——新模板放入 `.agents/.sflanes-pending/`，并输出配对清单与合并提示词，交由你的 AI 做语义级融合。
 - **零侵入，不限技术栈**：不往目标仓库塞任何依赖，Python / Go / Rust / Node / Electron 项目一律适用；纯文件生成，无 Windows 符号链接坑。
 

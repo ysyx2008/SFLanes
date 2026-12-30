@@ -11,7 +11,7 @@ SFLanes turns real-world multi-agent engineering lessons into a modular, zero-de
 Most public `AGENTS.md` / `.cursorrules` files are static style guides. SFLanes focuses on the **engineering workflow** where parallel AI agents actually break things:
 
 - **Single Source of Truth, Zero Drift**: `AGENTS.md` is the only authoritative protocol file; editor entries (`CLAUDE.md`, `.cursor/rules/sflanes.mdc`, `.github/copilot-instructions.md`, etc.) are 3-line thin pointers.
-- **Worktree Lanes with Explicit Parent Branches**: Native `git worktree` has no parent-child metadata. SFLanes records `branch.<child>.sflanes-parent` in local Git config so agents never guess merge targets or merge sub-tasks straight into `main`/`develop`.
+- **Worktree Lanes with Explicit Parent Branches**: Native `git worktree` has no parent-child metadata. SFLanes records `branch.<child>.sflanes-parent` in local Git config—and falls back to the remote PR's `base` branch (auto-cached locally) when switching machines or picking up a teammate's branch—so agents never guess merge targets.
 - **AI-Native Overwrite Protection**: Missing or empty files are written directly; existing non-empty files are **never overwritten or polluted with comment markers**. Incoming templates are staged in `.agents/.sflanes-pending/` so your AI can semantically merge them with your existing rules.
 - **Zero Runtime Lock-In**: No dependencies added to your project—works identically for Python, Go, Rust, Node, or Electron repositories. Pure files (no Windows symlink headaches).
 

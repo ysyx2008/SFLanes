@@ -15,7 +15,10 @@
   git config --local branch.<子分支>.{{PARENT_CONFIG_KEY}} <父分支>
   ```
 - 从 `{{INTEGRATION_BRANCH}}` 开出的普通任务，父分支是 `{{INTEGRATION_BRANCH}}`；经用户明确要求从功能分支再拆出的子任务，父分支就是该功能分支。
-- 恢复旧任务或准备合入前，先读取这条记录并核对目标分支仍在；若缺失或对不上，先找用户确认，**不要靠目录名或提交图去猜，也不要自动退回 `{{INTEGRATION_BRANCH}}`**。
+- **分层查找（兼顾单机与多人协作）**：恢复旧任务、换电脑或接手队友分支准备合入前，按顺序确认父分支：
+  1. 优先读取本机 `git config --local branch.<子分支>.{{PARENT_CONFIG_KEY}}`；
+  2. 若本机缺失且该分支已在远端建有 PR，查询 PR 的 `base` 分支（如 `gh pr view <分支> --json baseRefName -q .baseRefName`）并顺手写回本机 `git config --local` 缓存；
+  3. 若两处均无记录或指向的分支已不存在，先找用户确认再写回本机配置——**不要靠目录名或提交图去猜，也不要自动退回 `{{INTEGRATION_BRANCH}}`**。
 - 只要下面还有未完成的子任务，就保留父分支和它的工作树。
 
 ### 同步、交付、合入与收尾

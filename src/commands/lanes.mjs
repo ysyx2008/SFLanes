@@ -15,6 +15,31 @@ function git(cwd, args) {
   }
 }
 
+/**
+ * Best-effort fallback for team / multi-machine workflows:
+ * if local git config has no parent recorded, ask GitHub CLI for the branch's PR base branch.
+ * Fails silently with null when offline, no remote, no gh CLI, or no PR exists.
+ */
+export function defaultLookupPrBase(repoDir, branch) {
+  const remotes = git(repoDir, ['remote'])
+  if (!remotes) return null
+  try {
+    const out = execFileSync(
+      'gh',
+      ['pr', 'view', branch, '--json', 'baseRefName', '-q', '.baseRefName'],
+      {
+        cwd: repoDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+        timeout: 3000,
+      },
+    ).trim()
+    return out || null
+  } catch {
+    return null
+  }
+}
+
 function formatAgo(unixSeconds, isZh) {
   const minutes = Math.max(0, Math.round((Date.now() / 1000 - Number(unixSeconds)) / 60))
   if (minutes < 60) return isZh ? `${minutes} 分钟前` : `${minutes}m ago`
@@ -26,7 +51,12 @@ function formatAgo(unixSeconds, isZh) {
   return isZh ? `${weeks} 周前` : `${weeks}w ago`
 }
 
-export function collectLanes(cwd) {
+export function collectLanes(cwd, options = {}) {
+  const {
+    prFallback = true,
+    lookupPrBase = defaultLookupPrBase,
+  } = options
+
   const commonDir = git(cwd, ['rev-parse', '--git-common-dir'])
   if (!commonDir) {
     throw new Error('Not inside a Git repository.')
@@ -54,15 +84,34 @@ export function collectLanes(cwd) {
     }
   }
 
+  const canon = (p) => {
+    try {
+      return fs.realpathSync(p)
+    } catch {
+      return path.resolve(p)
+    }
+  }
+  const mainRepoCanon = canon(mainRepo)
   const laneTrees = trees.filter(
-    (t) => path.resolve(t.path) !== path.resolve(mainRepo) && fs.existsSync(t.path),
+    (t) => canon(t.path) !== mainRepoCanon && fs.existsSync(t.path),
   )
 
   const lanes = laneTrees.map((tree) => {
     const branch = tree.branch || '(detached)'
-    const recordedParent = tree.branch
+    let recordedParent = tree.branch
       ? git(mainRepo, ['config', '--local', `branch.${tree.branch}.${parentKey}`])
       : null
+    let parentSource = recordedParent ? 'local' : 'default'
+
+    if (!recordedParent && tree.branch && prFallback) {
+      const prBase = lookupPrBase(mainRepo, tree.branch)
+      if (prBase) {
+        git(mainRepo, ['config', '--local', `branch.${tree.branch}.${parentKey}`, prBase])
+        recordedParent = prBase
+        parentSource = 'pr-cached'
+      }
+    }
+
     const baseBranch = recordedParent || integration
     const baseExists = git(mainRepo, ['rev-parse', '--verify', '--quiet', `${baseBranch}^{commit}`]) !== null
     const tip = git(tree.path, ['rev-parse', '--verify', '--quiet', 'HEAD'])
@@ -87,6 +136,7 @@ export function collectLanes(cwd) {
       path: tree.path,
       detached: Boolean(tree.detached),
       parentBranch: recordedParent,
+      parentSource,
       compareBase: baseBranch,
       baseExists,
       ahead,
@@ -119,7 +169,8 @@ function pickLane(lanes, query) {
 }
 
 export async function runLanes({ cwd, args, flags }) {
-  const { mainRepo, config, lanes } = collectLanes(cwd)
+  const prFallback = !flags['no-pr-fallback']
+  const { mainRepo, config, lanes } = collectLanes(cwd, { prFallback })
   const isZh = (flags.lang ? flags.lang === 'zh' : config.lang === 'zh')
 
   if (args[0] === 'open') {
@@ -167,9 +218,19 @@ export async function runLanes({ cwd, args, flags }) {
     if (l.description) {
       console.log(isZh ? `  状态：${l.description}` : `  Status: ${l.description}`)
     }
-    const parentLabel = l.parentBranch
-      ? `${l.parentBranch}${l.baseExists ? '' : (isZh ? ' (⚠ 分支不存在)' : ' (⚠ missing)')}`
-      : (isZh ? `未记录（默认对比 ${l.compareBase}）` : `not recorded (comparing with ${l.compareBase})`)
+    let parentLabel
+    if (l.parentBranch) {
+      const suffix = !l.baseExists
+        ? (isZh ? ' (⚠ 分支不存在)' : ' (⚠ missing)')
+        : l.parentSource === 'pr-cached'
+          ? (isZh ? ' (已从远端 PR 同步并缓存)' : ' (synced from PR base & cached)')
+          : ''
+      parentLabel = `${l.parentBranch}${suffix}`
+    } else {
+      parentLabel = isZh
+        ? `未记录（默认对比 ${l.compareBase}）`
+        : `not recorded (comparing with ${l.compareBase})`
+    }
     console.log(isZh ? `  父分支：${parentLabel}` : `  Parent: ${parentLabel}`)
 
     const facts = []

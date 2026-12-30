@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { collectLanes } from '../src/commands/lanes.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const BIN = path.resolve(HERE, '..', 'bin', 'sfl.mjs')
@@ -81,3 +82,44 @@ test('lanes lists active worktrees with explicit parent branch, ahead count, dir
   const doc = JSON.parse(docOut)
   assert.ok(doc.checks.some((c) => c.code === 'DANGLING_PARENT'))
 })
+
+test('lanes falls back to PR base branch when local parent config is missing and caches it locally', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'sflanes-pr-'))
+  const repo = path.join(base, 'repo')
+  const wtChild = path.join(base, 'wt-child')
+  fs.mkdirSync(repo, { recursive: true })
+
+  git(repo, ['init', '-b', 'develop'])
+  git(repo, ['config', 'user.email', 'test@example.com'])
+  git(repo, ['config', 'user.name', 'Test User'])
+  fs.writeFileSync(path.join(repo, 'README.md'), '# Demo\n', 'utf8')
+  git(repo, ['add', 'README.md'])
+  git(repo, ['commit', '-m', 'chore: init'])
+
+  // Create a parent feature branch and a child worktree WITHOUT local parent config
+  git(repo, ['branch', 'feat/parent-epic'])
+  git(repo, ['worktree', 'add', '-b', 'feat/child-task', wtChild, 'feat/parent-epic'])
+
+  let lookupCalls = 0
+  const fakeLookup = (_dir, branch) => {
+    lookupCalls++
+    return branch === 'feat/child-task' ? 'feat/parent-epic' : null
+  }
+
+  // First call: misses local config -> resolves from PR base -> caches locally
+  const first = collectLanes(repo, { prFallback: true, lookupPrBase: fakeLookup })
+  assert.equal(lookupCalls, 1)
+  assert.equal(first.lanes[0].parentBranch, 'feat/parent-epic')
+  assert.equal(first.lanes[0].parentSource, 'pr-cached')
+  assert.equal(
+    git(repo, ['config', '--local', 'branch.feat/child-task.sflanes-parent']),
+    'feat/parent-epic',
+  )
+
+  // Second call: reads directly from local cache without querying PR again
+  const second = collectLanes(repo, { prFallback: true, lookupPrBase: fakeLookup })
+  assert.equal(lookupCalls, 1)
+  assert.equal(second.lanes[0].parentBranch, 'feat/parent-epic')
+  assert.equal(second.lanes[0].parentSource, 'local')
+})
+

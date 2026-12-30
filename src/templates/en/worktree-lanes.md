@@ -15,7 +15,10 @@
   git config --local branch.<child-branch>.{{PARENT_CONFIG_KEY}} <parent-branch>
   ```
 - Standard tasks branched from `{{INTEGRATION_BRANCH}}` record `{{INTEGRATION_BRANCH}}` as parent; sub-tasks explicitly split from a feature branch record that feature branch as parent.
-- Before resuming or merging a task, read this config and verify the parent branch still exists. If missing or mismatched, ask the user—**never guess from directory names or commit graphs, and never silently fall back to `{{INTEGRATION_BRANCH}}`**.
+- **Layered resolution (single-machine & team-safe)**: Before resuming, switching machines, or merging a teammate's branch, resolve the parent branch in order:
+  1. Read local `git config --local branch.<child-branch>.{{PARENT_CONFIG_KEY}}` first;
+  2. If missing locally and the branch has an open PR, read the PR's `base` branch (e.g. `gh pr view <branch> --json baseRefName -q .baseRefName`) and cache it back into local Git config;
+  3. If still missing or the recorded branch no longer exists, ask the user and record their answer—**never guess from directory names or commit graphs, and never silently fall back to `{{INTEGRATION_BRANCH}}`**.
 - Keep a parent branch and its worktree alive as long as unfinished child tasks exist under it.
 
 ### Sync, Deliver, Merge & Cleanup
