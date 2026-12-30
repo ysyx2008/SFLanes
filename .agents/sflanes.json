@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "lang": "zh",
+  "projectName": "SFLanes",
+  "integrationBranch": "main",
+  "parentConfigKey": "sflanes-parent",
+  "modules": [
+    "worktree-lanes",
+    "batch-tags",
+    "spec-driven",
+    "ideas-log",
+    "review-gate"
+  ],
+  "editors": [
+    "cursor",
+    "claude",
+    "codex",
+    "copilot"
+  ],
+  "tagStyle": "plain",
+  "reviewCommand": "",
+  "reviewCliCommand": ""
+}

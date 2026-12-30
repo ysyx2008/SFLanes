@@ -1,0 +1,8 @@
+---
+description: SFLanes human-agent collaboration protocol entry
+alwaysApply: true
+---
+
+先完整读取仓库根目录 `AGENTS.md`。若已完整加载且未变化，不重复读。
+
+@AGENTS.md

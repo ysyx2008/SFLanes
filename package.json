@@ -1,0 +1,35 @@
+{
+  "name": "sflanes",
+  "version": "0.1.0",
+  "description": "Multi-Agent parallel collaboration protocol and lightweight CLI (worktree lanes, explicit parent-branch chain, status board, SPEC-driven workflow).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "sfl": "./bin/sfl.mjs",
+    "sflanes": "./bin/sfl.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "agents-md",
+    "cursor",
+    "claude-code",
+    "codex",
+    "git-worktree",
+    "multi-agent",
+    "developer-workflow",
+    "spec-driven"
+  ]
+}
