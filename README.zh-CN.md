@@ -19,17 +19,17 @@ SFLanes 将实战中反复打磨出来的人机协作协议打包成**零依赖�
 
 ```bash
 # 直接用 npx 运行（零安装）
-npx sflanes init --lang zh
+npx sailfish-lanes init --lang zh
 
 # 或全局安装，享受 3 字母短命令 `sfl`
-npm install -g sflanes
+npm install -g sailfish-lanes
 sfl init --lang zh
 ```
 
 ### AI / 非交互模式一键装配
 
 ```bash
-npx sflanes init --yes --lang zh --branch develop \
+npx sailfish-lanes init --yes --lang zh --branch develop \
   --modules worktree-lanes,batch-tags,spec-driven,ideas-log,review-gate \
   --editors cursor,claude,codex,copilot \
   --tag-style emoji \

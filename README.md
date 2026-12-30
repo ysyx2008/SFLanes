@@ -19,17 +19,17 @@ Most public `AGENTS.md` / `.cursorrules` files are static style guides. SFLanes 
 
 ```bash
 # Run directly with npx (zero install)
-npx sflanes init
+npx sailfish-lanes init
 
 # Or install globally for the 3-letter `sfl` command
-npm install -g sflanes
+npm install -g sailfish-lanes
 sfl init
 ```
 
 ### Non-Interactive / Agent-Friendly Usage
 
 ```bash
-npx sflanes init --yes --lang en --branch main \
+npx sailfish-lanes init --yes --lang en --branch main \
   --modules worktree-lanes,batch-tags,spec-driven,ideas-log,review-gate \
   --editors cursor,claude,codex,copilot \
   --json

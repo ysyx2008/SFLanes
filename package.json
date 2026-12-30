@@ -1,5 +1,5 @@
 {
-  "name": "sflanes",
+  "name": "sailfish-lanes",
   "version": "0.1.0",
   "description": "Multi-Agent parallel collaboration protocol and lightweight CLI (worktree lanes, explicit parent-branch chain, status board, SPEC-driven workflow).",
   "type": "module",
