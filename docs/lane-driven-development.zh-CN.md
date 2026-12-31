@@ -2,6 +2,8 @@
 
 > 从 SDD 到 LDD（Lane-Driven Development）：补齐多 Agent 并行开发的工程运行底座
 
+[English](lane-driven-development.md) | [简体中文](lane-driven-development.zh-CN.md)
+
 过去一年，AI 编程工具的进化速度远远超过了我们的协作习惯。
 
 最近很火的 **SDD（Spec-Driven Development，规范驱动开发）** 确实解决了一个很关键的问题：先定清楚目标与契约，再让 AI 动手，能大幅减少“写偏了、猜错了”的返工。它非常有用，也是我们日常开发的基石。

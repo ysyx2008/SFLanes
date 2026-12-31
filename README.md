@@ -6,6 +6,8 @@
 
 > **What is Lane-Driven Development?**
 > Parallel multi-agent coding works best like lanes in a swimming pool—**isolated lanes** (each agent runs in its own Git worktree so edits never collide), **poolside visibility** (you shift from writing every line to coaching from one status board with explicit parent-branch targets), **contract guardrails** (SPEC-driven development and architectural boundaries keep large codebases from decaying), and **gated merges** (nothing merges until you verify and say "merge", with batch start/end tags for clean history and easy rollbacks).
+>
+> Deep-dive essay: [Lane-Driven Development: From SDD to LDD](docs/lane-driven-development.md)
 
 ---
 
