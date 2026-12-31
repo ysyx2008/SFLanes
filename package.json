@@ -1,6 +1,6 @@
 {
   "name": "sailfish-lanes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Multi-Agent parallel collaboration protocol and lightweight CLI (worktree lanes, explicit parent-branch chain, status board, SPEC-driven workflow).",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
