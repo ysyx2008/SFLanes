@@ -131,7 +131,7 @@ sfl doctor
 
 Want to try it without installing globally? Run `npx sailfish-lanes init`.
 
-- **GitHub**: https://github.com/ysyx2008/SFLanes
+- **GitHub**: https://github.com/ysyx2008/lane-driven-development
 - **npm**: https://www.npmjs.com/package/sailfish-lanes
 
 ---

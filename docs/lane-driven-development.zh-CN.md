@@ -131,7 +131,7 @@ sfl doctor
 
 如果只想先试用、不想全局安装，也可以直接运行 `npx sailfish-lanes init`。
 
-- **GitHub 仓库**：https://github.com/ysyx2008/SFLanes
+- **GitHub 仓库**：https://github.com/ysyx2008/lane-driven-development
 - **npm 主页**：https://www.npmjs.com/package/sailfish-lanes
 
 ---

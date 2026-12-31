@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}} Human-Agent Collaboration Protocol
 
-> Assembled by [SFLanes](https://github.com/ysyx2008/SFLanes). This file is the single source of truth for collaboration rules—feel free to tailor it to your project.
+> Assembled by [SFLanes](https://github.com/ysyx2008/lane-driven-development). This file is the single source of truth for collaboration rules—feel free to tailor it to your project.
 
 ## Project Overview
 

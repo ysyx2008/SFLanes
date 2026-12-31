@@ -1,6 +1,6 @@
 # SFLanes 人机协作规范
 
-> 由 [SFLanes](https://github.com/ysyx2008/SFLanes) 装配。本文件是项目唯一的协作规范正文，可按项目实际情况自由调整。
+> 由 [SFLanes](https://github.com/ysyx2008/lane-driven-development) 装配。本文件是项目唯一的协作规范正文，可按项目实际情况自由调整。
 
 ## 项目定位
 
