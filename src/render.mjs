@@ -25,10 +25,10 @@ function buildVars(config) {
     : 'batch-end/'
 
   const reviewHintZh = config.reviewCommand
-    ? `，或运行 \`sfl lanes open <名字>\` 启动 \`${config.reviewCommand}\``
+    ? `，或运行 \`lane open <名字>\` 启动 \`${config.reviewCommand}\``
     : ''
   const reviewHintEn = config.reviewCommand
-    ? `, or run \`sfl lanes open <name>\` to launch \`${config.reviewCommand}\``
+    ? `, or run \`lane open <name>\` to launch \`${config.reviewCommand}\``
     : ''
 
   return {
@@ -50,7 +50,7 @@ function renderPointer(lang, editor) {
       : 'Read the repository root `AGENTS.md` in full at the start of a session. Do not re-read if already loaded and unchanged.\n\n@AGENTS.md\n'
     return {
       relPath: path.join('.cursor', 'rules', 'sflanes.mdc'),
-      content: `---\ndescription: SFLanes human-agent collaboration protocol entry\nalwaysApply: true\n---\n\n${body}`,
+      content: `---\ndescription: Lane-Driven Development human-agent collaboration protocol entry\nalwaysApply: true\n---\n\n${body}`,
     }
   }
   if (editor === 'claude') {

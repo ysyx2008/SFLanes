@@ -1,7 +1,7 @@
 ## Worktree Lanes (Multi-Agent Parallel Workflow)
 
 ### Branch & Worktree Policy
-- Integration branch: `{{INTEGRATION_BRANCH}}`. Run `git worktree list` (or `sfl lanes`) to inspect the main repository and all active worktrees.
+- Integration branch: `{{INTEGRATION_BRANCH}}`. Run `git worktree list` (or `lane ls`) to inspect the main repository and all active worktrees.
 - **When to open a new worktree**: When currently on `{{INTEGRATION_BRANCH}}` in the main checkout, default to opening an isolated worktree if any of the following applies (when in doubt, open one):
   - New feature, or expected to modify 3+ files;
   - UI, interaction, or core runtime behavior changes requiring user acceptance before merging;
@@ -25,6 +25,6 @@
 When the user says "merge", authorization applies strictly to merging the current branch into its **direct parent branch** (one level at a time).
 
 1. **Sync with target**: Rebase ordinary task branches onto the latest parent branch; use `git merge` for parent branches that already contain merged children or still have active child tasks. Resolve mechanical conflicts automatically; stop and ask on intent conflicts. Re-run affected checks after syncing.
-2. **Deliver for acceptance**: Keep the worktree intact and unmerged; provide clear verification steps and commands (`sfl lanes` shows all active lanes{{REVIEW_HINT_EN}}).
+2. **Deliver for acceptance**: Keep the worktree intact and unmerged; provide clear verification steps and commands (`lane ls` shows all active lanes{{REVIEW_HINT_EN}}).
 3. **Merge only after explicit approval**: Locate the target branch's worktree (or create a dedicated one—never switch a checkout someone else is using), verify it is on the target branch, and run `git merge --no-ff` (preserve branch history). Write the merge title as `Merge <branch>: <summary>` with 1–2 sentences describing user-visible changes.
 4. **Cleanup**: Once no unfinished child tasks or uncommitted changes remain, switch the session back to the target worktree before removing the worktree and deleting the merged branch. For parked work, remove the worktree but keep the branch.

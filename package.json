@@ -1,6 +1,6 @@
 {
   "name": "lane-driven",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Multi-Agent parallel collaboration protocol and lightweight CLI (worktree lanes, explicit parent-branch chain, status board, SPEC-driven workflow).",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
@@ -14,6 +14,7 @@
   },
   "bin": {
     "lane-driven": "bin/sfl.mjs",
+    "lane": "bin/sfl.mjs",
     "lanes": "bin/sfl.mjs",
     "sfl": "bin/sfl.mjs",
     "sflanes": "bin/sfl.mjs"

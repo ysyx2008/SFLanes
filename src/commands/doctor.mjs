@@ -104,6 +104,6 @@ export async function runDoctor({ cwd, flags }) {
     const icon = item.level === 'ok' ? '✓' : item.level === 'warn' ? '!' : '✗'
     console.log(`${icon} [${item.code}] ${item.message}`)
   }
-  console.log(report.ok ? '\nAll SFLanes checks passed.' : '\nSFLanes doctor found items to review.')
+  console.log(report.ok ? '\nAll Lane-Driven checks passed.' : '\nLane-Driven doctor found items to review.')
   if (!report.ok) process.exitCode = 1
 }

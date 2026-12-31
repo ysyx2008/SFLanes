@@ -41,9 +41,9 @@ function parseListFlag(value, fallback) {
 export function buildAiMergePrompt(pending, lang) {
   const pairs = pending.map((p) => `- ${p.target}  <--  ${p.incoming}`).join('\n')
   if (lang === 'zh') {
-    return `请对比以下已有文件与 SFLanes 待合并模板，保留项目原有约定，将 SFLanes 协作规范自然融合进去并消除重复或冲突；完成后删除 \`${PENDING_DIR_REL}\` 目录，并运行 \`sfl doctor\` 验证：\n${pairs}`
+    return `请对比以下已有文件与泳道式编程（lane-driven）待合并模板，保留项目原有约定，将协作规范自然融合进去并消除重复或冲突；完成后删除 \`${PENDING_DIR_REL}\` 目录，并运行 \`lane doctor\` 验证：\n${pairs}`
   }
-  return `Please semantically merge each SFLanes incoming template into the existing file below, preserving project-specific conventions and resolving any duplicates or conflicts. Once merged, delete \`${PENDING_DIR_REL}\` and run \`sfl doctor\` to verify:\n${pairs}`
+  return `Please semantically merge each Lane-Driven Development incoming template into the existing file below, preserving project-specific conventions and resolving any duplicates or conflicts. Once merged, delete \`${PENDING_DIR_REL}\` and run \`lane doctor\` to verify:\n${pairs}`
 }
 
 export async function runInit({ cwd, flags }) {
@@ -68,7 +68,7 @@ export async function runInit({ cwd, flags }) {
   try {
     if (interactive) {
       rl = readline.createInterface({ input, output })
-      console.log('\nSFLanes Setup — Multi-Agent Parallel Collaboration Protocol\n')
+      console.log('\nLane-Driven Development Setup — Multi-Agent Parallel Collaboration Protocol\n')
       const langAns = await ask('Protocol language (en / zh)', config.lang)
       config.lang = langAns.toLowerCase().startsWith('zh') ? 'zh' : 'en'
 
@@ -126,8 +126,8 @@ export async function runInit({ cwd, flags }) {
       const isZh = config.lang === 'zh'
       console.log(
         isZh
-          ? '\n检测到以下已有非空文件（SFLanes 绝不会直接覆盖原文件）：'
-          : '\nExisting non-empty files detected (SFLanes never overwrites existing files):',
+          ? '\n检测到以下已有非空文件（lane-driven 绝不会直接覆盖原文件）：'
+          : '\nExisting non-empty files detected (lane-driven never overwrites existing files):',
       )
       for (const c of realConflicts) {
         console.log(`  - ${c.relPath}`)

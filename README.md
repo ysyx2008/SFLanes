@@ -1,6 +1,6 @@
-# SFLanes
+# Lane-Driven Development (LDD)
 
-**Open protocol & lightweight CLI for Lane-Driven Development** — run multiple AI coding agents in parallel with order, distilled from real-world engineering on [SailFish](https://github.com/ysyx2008/SailFish).
+**Open collaboration protocol & lightweight CLI (`lane-driven`)** for running multiple AI coding agents in parallel with order — distilled from real-world engineering on [SailFish](https://github.com/ysyx2008/SailFish).
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -20,7 +20,7 @@ As soon as you run 2–4 Cursor, Claude Code, or Codex sessions in parallel on t
 4. **Docs rot and drift**: Design docs go stale and mislead future agents; `AGENTS.md`, `CLAUDE.md`, and `.cursor/rules/` diverge over time.
 5. **Tool lock-in**: Switching between Cursor, Claude Code, and Codex breaks your collaboration habits.
 
-**SFLanes packages a battle-tested human-agent collaboration workflow into a modular protocol plus a zero-dependency CLI board.**
+**`lane-driven` packages this human-agent collaboration workflow into a modular protocol plus a zero-dependency CLI board.**
 
 ---
 
@@ -34,19 +34,19 @@ Once initialized, you don't need to memorize a complex CLI—**your agents follo
 # Run directly with npx (zero install, zero dependencies added to your repo)
 npx lane-driven init
 
-# Or install globally for the 3-letter `sfl` command
+# Or install globally for the short `lane` command
 npm install -g lane-driven
-sfl init
+lane init
 ```
 
 - **Fresh repo**: Cleanly writes `AGENTS.md`, thin editor pointers, and on-demand skills—ready immediately.
-- **Existing repo (already has `AGENTS.md` or `CLAUDE.md`)**: SFLanes **never overwrites** your files. It stages incoming templates in `.agents/.sflanes-pending/` and prints a ready-to-paste prompt for your AI to semantically merge both rule sets, then remove the staging folder.
+- **Existing repo (already has `AGENTS.md` or `CLAUDE.md`)**: `lane-driven` **never overwrites** your files. It stages incoming templates in `.agents/.sflanes-pending/` and prints a ready-to-paste prompt for your AI to semantically merge both rule sets, then remove the staging folder.
 
 > **Tip**: Right after `init`, ask your AI: *"Read `AGENTS.md` and fill in the Project Overview section with our real summary and build/test commands."* Every future agent session will run the right checks automatically.
 
 ### Step 2: Run Multiple Agents in Parallel
 
-Open multiple chats and assign tasks as you normally would. Under SFLanes, each agent automatically:
+Open multiple chats and assign tasks as you normally would. Under the LDD protocol, each agent automatically:
 - **Isolates risky work**: Surgical 1–2 file fixes or pure docs stay in place; new features, 3+ file edits, or reviewable behavior changes get their own isolated `git worktree` and branch—never touching another session's uncommitted files.
 - **Records the exact merge target**: Immediately saves the branch's parent branch (whether branched from `main`/`develop` or split as a sub-task from a larger feature branch).
 - **Aligns before big decisions**: Stops and presents options/risks before changing public contracts, permissions, or storage formats; executes low-risk mechanical work without nagging.
@@ -56,7 +56,7 @@ Open multiple chats and assign tasks as you normally would. Under SFLanes, each 
 You never have to dig through 5 chat tabs to see what needs your attention:
 
 1. **Unified status lines & chat prefixes**: Every agent clearly marks whether it is `[WIP]`, `[Confirm]` (waiting on your decision), `[Review]` (ready for acceptance), or `[Blocked]`.
-2. **One-second global board (`sfl lanes`)**: Run `sfl lanes` to see every active worktree's branch, parent branch, status note, ahead/behind counts, uncommitted changes, and directory:
+2. **One-second global board (`lane ls`)**: Run `lane ls` to see every active worktree's branch, parent branch, status note, ahead/behind counts, uncommitted changes, and directory:
 
 ```text
 ■ feat/user-profile
@@ -67,7 +67,7 @@ You never have to dig through 5 chat tabs to see what needs your attention:
   Path: /Users/you/.worktrees/user-profile
 ```
 
-If you configure a `reviewCommand` (e.g. `npm run dev`), `sfl lanes open profile` launches it directly inside that worktree.
+If you configure a `reviewCommand` (e.g. `npm run dev`), `lane open profile` launches it directly inside that worktree.
 
 ### Step 4: Verify & Ship with One Word — "merge"
 
@@ -84,42 +84,43 @@ When an unrelated idea pops up mid-session, just tell your agent *"log this idea
 
 ## Why This Workflow Is Best Practice
 
-Every rule in SFLanes exists to prevent a specific, expensive failure mode in multi-agent engineering:
+Every rule in LDD exists to prevent a specific, expensive failure mode in multi-agent engineering:
 
 ### 1. Isolated Worktrees + Explicit Parent Branches (Instead of Shared Checkouts or Guessing)
 - **The pitfall**: Multiple agents in one directory corrupt each other's dirty files; meanwhile, native `git worktree` stores no parent-child metadata, causing agents to mis-merge sub-tasks directly into `main`.
-- **Why SFLanes works better**: Each lane gets its own worktree, and its parent branch is stored in local `git config --local` (zero repo clutter, zero merge conflicts on a shared metadata file). When switching machines or picking up a teammate's branch, SFLanes automatically falls back to the remote PR's `base` branch and caches it locally—and if neither exists, asks the human instead of guessing.
+- **Why LDD works better**: Each lane gets its own worktree, and its parent branch is stored in local `git config --local` (zero repo clutter, zero merge conflicts on a shared metadata file). When switching machines or picking up a teammate's branch, `lane-driven` automatically falls back to the remote PR's `base` branch and caches it locally—and if neither exists, asks the human instead of guessing.
 
 ### 2. Clear Division of Labor: Humans Own Direction & Acceptance, AI Owns Implementation & Git Cleanup
 - **The pitfall**: Either you spend all day babysitting branches, rebases, and worktree cleanup, or you let agents auto-merge unverified work.
-- **Why SFLanes works better**: Separating `[Confirm]` (design alignment) from `[Review]` (acceptance) keeps you strictly on high-leverage decisions, while delegating all verification, merging, tagging, and cleanup to the agent after explicit approval.
+- **Why LDD works better**: Separating `[Confirm]` (design alignment) from `[Review]` (acceptance) keeps you strictly on high-leverage decisions, while delegating all verification, merging, tagging, and cleanup to the agent after explicit approval.
 
 ### 3. `--no-ff` Merges + Optional Batch Tags (Instead of Lossy Squashes)
 - **The pitfall**: Squashed or tangled linear histories make it hard to see what shipped together or cleanly revert a multi-commit feature.
-- **Why SFLanes works better**: `--no-ff` keeps `git log --first-parent` readable as a changelog, and optional start/end batch tags (`batch-start/<name>` & `batch-end/<name>`, or `--tag-style emoji` for `🟡start/` & `🟢end/`) let you inspect a whole batch with `git diff <end-tag>^1 <end-tag>` or revert it cleanly with a single `git revert`.
+- **Why LDD works better**: `--no-ff` keeps `git log --first-parent` readable as a changelog, and optional start/end batch tags (`batch-start/<name>` & `batch-end/<name>`, or `--tag-style emoji` for `🟡start/` & `🟢end/`) let you inspect a whole batch with `git diff <end-tag>^1 <end-tag>` or revert it cleanly with a single `git revert`.
 
 ### 4. SDD (SPEC-Driven) + Architectural Guardrails to Stop Entropy in Large Repos
 - **The pitfall**: AI erodes large codebases in two ways—**intent drift** (generating class-list/pseudocode docs that rot immediately) and **structural collapse** (leaking `if (name === 'xxx')` into abstract base classes and duplicating parallel Sets/Maps across files through dozens of "reasonable-looking" shortcuts).
-- **Why SFLanes works better**:
+- **Why LDD works better**:
   - **Lock intent with SDD**: Module `SPEC.md` files capture human-verifiable **Design Goals** and **External Behavior Contracts**—never internal code dumps. Align Spec-First, pause before deviating, verify SPECs before delivery, and archive completed plans under `docs/plans/` with `done-`.
   - **Lock structure with Architectural Guardrails**: Keep abstract layers metadata/interface-driven (no hardcoded concrete names, no parallel classification maps), push local rules down into subsystem `<module>/AGENTS.md` files with ❌/✅ examples, and enforce critical boundaries with **mechanical guardrail tests** in CI—never relying on AI memory alone.
 
 ### 5. Single Source of Truth + AI-Native Overwrite Protection
 - **The pitfall**: Duplicating rules across `CLAUDE.md`, `.cursor/rules/`, and `AGENTS.md` guarantees drift; CLI upgraders that overwrite files or inject `<!-- auto-generated -->` markers pollute user docs.
-- **Why SFLanes works better**: Root `AGENTS.md` is the sole protocol body; every other editor gets a 3-line pointer, and specialized workflows load on demand from `.agents/skills/`. Existing non-empty files are never touched by scripts—incoming templates are staged in `.agents/.sflanes-pending/` so your own AI performs clean semantic merging.
+- **Why LDD works better**: Root `AGENTS.md` is the sole protocol body; every other editor gets a 3-line pointer, and specialized workflows load on demand from `.agents/skills/`. Existing non-empty files are never touched by scripts—incoming templates are staged in `.agents/.sflanes-pending/` so your own AI performs clean semantic merging.
 
 ---
 
 ## Quick Reference
 
-### Commands (Only 4)
+### Commands
 
 | Command | Purpose |
 |---|---|
-| `sfl init` | Interactive (or `--yes` non-interactive) setup for `AGENTS.md`, thin editor pointers, and skills. |
-| `sfl lanes` | Status board of all active Git worktrees; `sfl lanes open <name>` launches your review command. |
-| `sfl doctor` | Health check: config, expected entry files, remaining `.agents/.sflanes-pending/` merges, and dangling parent branches. |
-| `sfl upgrade` | Safely stage updated templates without overwriting customized files. |
+| `lane init` | Interactive (or `--yes` non-interactive) setup for `AGENTS.md`, thin editor pointers, and skills. |
+| `lane ls` | Status board of all active Git worktrees (aliases: `lane list`, `lane lanes`). |
+| `lane open <name>` | Launch your configured review command inside the matched worktree. |
+| `lane doctor` | Health check: config, expected entry files, remaining `.agents/.sflanes-pending/` merges, and dangling parent branches. |
+| `lane upgrade` | Safely stage updated templates without overwriting customized files. |
 
 ### Non-Interactive / Agent-Friendly Example
 
@@ -150,10 +151,10 @@ Built purely on standard Markdown and native Git (pure files, no Windows symlink
 | Tool / Editor | Protocol Entry | Skills Loading | Notes |
 |---|---|---|---|
 | **Cursor / Grok Build** | `AGENTS.md` + `.cursor/rules/sflanes.mdc` | `.agents/skills/` & `.claude/skills/` | Optional automatic chat-title status prefixes |
-| **Claude Code** | `CLAUDE.md` (thin pointer) | `.claude/skills/<name>/SKILL.md` | Full workflow via status line + `sfl lanes` |
+| **Claude Code** | `CLAUDE.md` (thin pointer) | `.claude/skills/<name>/SKILL.md` | Full workflow via status line + `lane ls` |
 | **OpenAI Codex CLI / OpenCode** | Native `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | Great fit for terminal multi-worktree lanes |
-| **GitHub Copilot (VS Code)** | `AGENTS.md` + `.github/copilot-instructions.md` | On-demand via `.agents/skills/` | Full workflow via status line + `sfl lanes` |
-| **Windsurf / Gemini CLI** | `AGENTS.md` + optional `.windsurf/rules/` / `GEMINI.md` | On-demand via `.agents/skills/` | Full workflow via status line + `sfl lanes` |
+| **GitHub Copilot (VS Code)** | `AGENTS.md` + `.github/copilot-instructions.md` | On-demand via `.agents/skills/` | Full workflow via status line + `lane ls` |
+| **Windsurf / Gemini CLI** | `AGENTS.md` + optional `.windsurf/rules/` / `GEMINI.md` | On-demand via `.agents/skills/` | Full workflow via status line + `lane ls` |
 
 ## License
 

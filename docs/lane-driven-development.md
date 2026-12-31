@@ -103,30 +103,30 @@ You didn't hand-write boilerplate or juggle ten terminal tabs, yet architecture,
 
 ---
 
-## Open-Sourcing the Workflow: SFLanes
+## Open-Sourcing the Workflow: `lane-driven`
 
-To make Lane-Driven Development effortless to adopt in any repository, we decoupled the protocol and tooling from SailFish and open-sourced a zero-dependency CLI: **SFLanes** (`lane-driven` on npm).
+To make Lane-Driven Development effortless to adopt in any repository, we decoupled the protocol and tooling from SailFish and open-sourced a zero-dependency CLI: **`lane-driven`**.
 
 Two design choices reflect how real repositories work:
 
-1. **AI-native overwrite protection**: Instead of clobbering your existing `AGENTS.md` or injecting ugly comment blocks, SFLanes writes directly only when a file is missing or empty. If you already have docs, it stages incoming templates into `.agents/.sflanes-pending/` and prints a prompt so **your own AI can perform a semantic merge** without losing your existing team conventions.
+1. **AI-native overwrite protection**: Instead of clobbering your existing `AGENTS.md` or injecting ugly comment blocks, `lane-driven` writes directly only when a file is missing or empty. If you already have docs, it stages incoming templates into `.agents/.sflanes-pending/` and prints a prompt so **your own AI can perform a semantic merge** without losing your existing team conventions.
 2. **One protocol, every editor**: Root `AGENTS.md` is the single source of truth. Initialization automatically generates thin pointers for **Cursor / Grok Build, Claude Code, GitHub Copilot, Windsurf, and Gemini CLI** so every tool reads the same playbook.
 
 ### Try It in Three Commands
 
-Supports English and Chinese (`en` / `zh`) with opt-in modules. Install once globally to get the short `sfl` command:
+Supports English and Chinese (`en` / `zh`) with opt-in modules. Install once globally to get the short `lane` command:
 
 ```bash
 npm i -g lane-driven
 
 # 1. Initialize the collaboration protocol (choose language, modules, and editors)
-sfl init
+lane init
 
 # 2. View the live poolside board across all active worktree lanes
-sfl lanes
+lane ls
 
 # 3. Check repo config, parent-branch chains, and pending merges
-sfl doctor
+lane doctor
 ```
 
 Want to try it without installing globally? Run `npx lane-driven init`.
@@ -144,4 +144,4 @@ Instead of letting five agents splash into each other in a single working tree, 
 
 **Draw the lanes cleanly, and your agents can finally swim at full speed—while you stand poolside and run the show.**
 
-Give the repo a Star on GitHub, or run `sfl init` in your next project to try Lane-Driven Development for yourself!
+Give the repo a Star on GitHub, or run `lane init` in your next project to try Lane-Driven Development for yourself!

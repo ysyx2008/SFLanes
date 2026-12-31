@@ -44,17 +44,18 @@ export function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`SFLanes v${PKG.version} — Multi-Agent Parallel Collaboration Protocol & CLI
+  console.log(`Lane-Driven Development CLI (lane-driven v${PKG.version})
 
 Usage:
-  sfl <command> [options]
+  lane <command> [options]
 
 Commands:
-  init       Initialize SFLanes protocol & editor entry points in the current repo
-  lanes      Show all active Git worktree lanes (parent branch, status, ahead/behind, dirty)
-             Run \`sfl lanes open <name>\` to launch the configured review command
-  doctor     Check protocol health (entry pointers, pending merges, parent-branch configs)
-  upgrade    Generate updated protocol files safely (never overwrites existing non-empty files)
+  init         Initialize LDD protocol & editor entry points in the current repo
+  ls           Show all active Git worktree lanes (parent branch, status, ahead/behind, dirty)
+               Aliases: list, lanes
+  open <name>  Launch the configured review command inside the matched worktree
+  doctor       Check protocol health (entry pointers, pending merges, parent-branch configs)
+  upgrade      Generate updated protocol files safely (never overwrites existing non-empty files)
 
 Common Options:
   -y, --yes                   Non-interactive mode (auto-enabled when stdin is not a TTY)
@@ -63,7 +64,7 @@ Common Options:
   --modules <a,b,c>           Modules: worktree-lanes,batch-tags,spec-driven,arch-guardrails,ideas-log,review-gate
   --editors <a,b,c>           Editors: cursor,claude,codex,copilot,windsurf,gemini
   --tag-style <plain|emoji>   Batch tag style (default: plain)
-  --review <cmd>              Command launched by \`sfl lanes open <name>\`
+  --review <cmd>              Command launched by \`lane open <name>\`
   --on-conflict <pending|skip> How to handle existing non-empty files (default: pending)
   --dry-run                   Preview file plan without writing anything
   --json                      Machine-readable JSON output (Agent-friendly)
@@ -89,14 +90,16 @@ export async function runCli(argv) {
 
   if (cmd === 'init') {
     await runInit({ cwd, flags })
-  } else if (cmd === 'lanes' || cmd === 'review') {
+  } else if (cmd === 'ls' || cmd === 'list' || cmd === 'lanes' || cmd === 'review') {
     await runLanes({ cwd, args: rest, flags })
+  } else if (cmd === 'open') {
+    await runLanes({ cwd, args: ['open', ...rest], flags })
   } else if (cmd === 'doctor') {
     await runDoctor({ cwd, flags })
   } else if (cmd === 'upgrade') {
     await runUpgrade({ cwd, flags })
   } else {
-    console.error(`Unknown command: ${cmd}\nRun \`sfl --help\` for usage.`)
+    console.error(`Unknown command: ${cmd}\nRun \`lane --help\` for usage.`)
     process.exit(1)
   }
 }

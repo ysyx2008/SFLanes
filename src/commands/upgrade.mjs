@@ -64,7 +64,7 @@ export async function runUpgrade({ cwd, flags }) {
   }
 
   if (result.created.length === 0 && result.pending.length === 0) {
-    console.log(isZh ? '所有 SFLanes 规范文件均已是最新。' : 'All SFLanes protocol files are already up to date.')
+    console.log(isZh ? '所有泳道式编程规范文件均已是最新。' : 'All Lane-Driven protocol files are already up to date.')
     return
   }
 
