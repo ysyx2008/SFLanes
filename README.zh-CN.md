@@ -156,6 +156,6 @@ SFLanes 只依赖标准 Markdown 与原生 Git（纯文件生成，无 Windows �
 | **GitHub Copilot (VS Code)** | `AGENTS.md` + `.github/copilot-instructions.md` | 按需读取 `.agents/skills/` | 状态行 + `sfl lanes` 完整闭环 |
 | **Windsurf / Gemini CLI** | `AGENTS.md` + 可选 `.windsurf/rules/` / `GEMINI.md` | 按需读取 `.agents/skills/` | 状态行 + `sfl lanes` 完整闭环 |
 
-## 开源协议 / 许可协议
+## 许可协议
 
-MIT Non-Commercial License (MIT-NC) —— 详见 [LICENSE](LICENSE)。
+MIT + NO CLAUDE License (MITNC-1.0) —— 详见 [LICENSE](LICENSE)。
