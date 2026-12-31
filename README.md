@@ -4,6 +4,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+> **Why "Lanes"?** Running multiple AI agents in parallel works best like lanes in a pool—each agent gets its own isolated Git worktree lane to move at full speed without colliding, while you watch every lane from one status board and merge each one cleanly once verified.
+
 ---
 
 ## The Problem It Solves
