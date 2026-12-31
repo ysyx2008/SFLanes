@@ -7,6 +7,7 @@ export const AVAILABLE_MODULES = [
   'worktree-lanes',
   'batch-tags',
   'spec-driven',
+  'arch-guardrails',
   'ideas-log',
   'review-gate',
 ]

@@ -132,6 +132,7 @@ export function renderProjectFiles(config) {
     'worktree-lanes',
     'batch-tags',
     'spec-driven',
+    'arch-guardrails',
     'ideas-log',
     'review-gate',
   ]

@@ -93,9 +93,11 @@ Every rule in SFLanes exists to prevent a specific, expensive failure mode in mu
 - **The pitfall**: Squashed or tangled linear histories make it hard to see what shipped together or cleanly revert a multi-commit feature.
 - **Why SFLanes works better**: `--no-ff` keeps `git log --first-parent` readable as a changelog, and optional start/end batch tags (`batch-start/<name>` & `batch-end/<name>`, or `--tag-style emoji` for `🟡start/` & `🟢end/`) let you inspect a whole batch with `git diff <end-tag>^1 <end-tag>` or revert it cleanly with a single `git revert`.
 
-### 4. SPECs Capture Verifiable Contracts—Never Internal Code Dumps
-- **The pitfall**: Asking AI to document a module usually produces class lists and pseudocode that rot on the very next refactor and actively mislead future sessions.
-- **Why SFLanes works better**: Module `SPEC.md` files record only **Design Goals** (problem, success criteria, trade-offs, explicit non-goals) and **External Behavior Contracts** in plain language a human can verify. One-off implementation plans live in dated `docs/plans/` files and get prefixed with `done-` once complete so stale plans never override living SPECs.
+### 4. SDD (SPEC-Driven) + Architectural Guardrails to Stop Entropy in Large Repos
+- **The pitfall**: AI erodes large codebases in two ways—**intent drift** (generating class-list/pseudocode docs that rot immediately) and **structural collapse** (leaking `if (name === 'xxx')` into abstract base classes and duplicating parallel Sets/Maps across files through dozens of "reasonable-looking" shortcuts).
+- **Why SFLanes works better**:
+  - **Lock intent with SDD**: Module `SPEC.md` files capture human-verifiable **Design Goals** and **External Behavior Contracts**—never internal code dumps. Align Spec-First, pause before deviating, verify SPECs before delivery, and archive completed plans under `docs/plans/` with `done-`.
+  - **Lock structure with Architectural Guardrails**: Keep abstract layers metadata/interface-driven (no hardcoded concrete names, no parallel classification maps), push local rules down into subsystem `<module>/AGENTS.md` files with ❌/✅ examples, and enforce critical boundaries with **mechanical guardrail tests** in CI—never relying on AI memory alone.
 
 ### 5. Single Source of Truth + AI-Native Overwrite Protection
 - **The pitfall**: Duplicating rules across `CLAUDE.md`, `.cursor/rules/`, and `AGENTS.md` guarantees drift; CLI upgraders that overwrite files or inject `<!-- auto-generated -->` markers pollute user docs.
@@ -131,7 +133,8 @@ Pick only what fits your project (**Core principles** are always included):
 |---|---|
 | `worktree-lanes` | Running 2+ agents in parallel without file collisions (recommended default) |
 | `batch-tags` | Clear start/end merge range markers for easy auditing and clean reverts |
-| `spec-driven` | Medium/large repos needing lasting module design goals & behavior contracts |
+| `spec-driven` | Medium/large repos enforcing SDD (Spec-First, align on drift, periodic audits) |
+| `arch-guardrails` | Medium/large repos preventing OOP boundary rot (no hardcoded dispatch, module `AGENTS.md`, CI guardrail tests) |
 | `ideas-log` | Capturing mid-task product ideas without derailing work, auto-reconciled on ship |
 | `review-gate` | Requiring independent code review (or honest structured self-review) before delivery |
 

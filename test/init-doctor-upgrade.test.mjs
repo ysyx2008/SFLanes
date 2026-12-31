@@ -28,7 +28,7 @@ test('init creates clean Chinese protocol + editor pointers and passes doctor', 
       '--yes',
       '--lang', 'zh',
       '--branch', 'develop',
-      '--modules', 'worktree-lanes,batch-tags,spec-driven,ideas-log,review-gate',
+      '--modules', 'worktree-lanes,batch-tags,spec-driven,arch-guardrails,ideas-log,review-gate',
       '--editors', 'cursor,claude,codex,copilot',
       '--tag-style', 'emoji',
       '--json',
@@ -46,6 +46,8 @@ test('init creates clean Chinese protocol + editor pointers and passes doctor', 
   const agents = fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8')
   assert.match(agents, /集成分支为 `develop`/)
   assert.match(agents, /🟡开始\//)
+  assert.match(agents, /架构护栏/)
+  assert.match(agents, /Spec-First/)
   assert.doesNotMatch(agents, /<!-- sflanes:start -->/)
 
   const docOut = runSfl(['doctor', '--json'], dir)

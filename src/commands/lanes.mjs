@@ -216,7 +216,8 @@ export async function runLanes({ cwd, args, flags }) {
   for (const l of lanes) {
     console.log(`\n■ ${l.branch}`)
     if (l.description) {
-      console.log(isZh ? `  状态：${l.description}` : `  Status: ${l.description}`)
+      const cleaned = l.description.replace(/^(?:状态[：:]\s*|Status:\s*)/i, '')
+      console.log(isZh ? `  状态：${cleaned}` : `  Status: ${cleaned}`)
     }
     let parentLabel
     if (l.parentBranch) {

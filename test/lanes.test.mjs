@@ -61,9 +61,11 @@ test('lanes lists active worktrees with explicit parent branch, ahead count, dir
   assert.equal(lane.dirty, 1)
   assert.equal(lane.description, '状态：等你验，验过说「合」')
 
-  // Verify human-readable output works cleanly too
+  // Verify human-readable output works cleanly too (and deduplicates leading `状态：`)
   const pretty = runSfl(['lanes'], repo)
   assert.match(pretty, /feat\/auth/)
+  assert.match(pretty, /状态：等你验，验过说「合」/)
+  assert.doesNotMatch(pretty, /状态：状态：/)
   assert.match(pretty, /父分支：develop/)
   assert.match(pretty, /领先 develop 1 个提交/)
   assert.match(pretty, /1 处未提交改动/)

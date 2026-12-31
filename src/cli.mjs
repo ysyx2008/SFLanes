@@ -60,7 +60,7 @@ Common Options:
   -y, --yes                   Non-interactive mode (auto-enabled when stdin is not a TTY)
   --lang <en|zh>              Protocol language (default: en)
   --branch <name>             Integration branch name (auto-detected if omitted)
-  --modules <a,b,c>           Modules: worktree-lanes,batch-tags,spec-driven,ideas-log,review-gate
+  --modules <a,b,c>           Modules: worktree-lanes,batch-tags,spec-driven,arch-guardrails,ideas-log,review-gate
   --editors <a,b,c>           Editors: cursor,claude,codex,copilot,windsurf,gemini
   --tag-style <plain|emoji>   Batch tag style (default: plain)
   --review <cmd>              Command launched by \`sfl lanes open <name>\`
