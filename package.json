@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Multi-Agent parallel collaboration protocol and lightweight CLI (worktree lanes, explicit parent-branch chain, status board, SPEC-driven workflow).",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/ysyx2008/lane-driven-development#readme",
   "repository": {
     "type": "git",

@@ -157,4 +157,4 @@ Built purely on standard Markdown and native Git (pure files, no Windows symlink
 
 ## License
 
-MIT
+MIT Non-Commercial License (MIT-NC) — see [LICENSE](LICENSE) for details.
