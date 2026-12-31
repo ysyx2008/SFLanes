@@ -32,10 +32,10 @@
 
 ```bash
 # 直接运行（零安装，不会往你的项目加任何依赖）
-npx sailfish-lanes init --lang zh
+npx lane-driven init --lang zh
 
 # 或者全局安装，获得 3 字母短命令 `sfl`
-npm install -g sailfish-lanes
+npm install -g lane-driven
 sfl init --lang zh
 ```
 
@@ -124,7 +124,7 @@ SFLanes 里的每一条规则都不是拍脑袋定的，而是为了堵住多 Ag
 ### 非交互 / AI 直接调用示例
 
 ```bash
-npx sailfish-lanes init --yes --lang zh --branch develop \
+npx lane-driven init --yes --lang zh --branch develop \
   --modules worktree-lanes,batch-tags,spec-driven,ideas-log,review-gate \
   --editors cursor,claude,codex,copilot \
   --tag-style emoji \

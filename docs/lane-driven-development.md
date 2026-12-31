@@ -105,7 +105,7 @@ You didn't hand-write boilerplate or juggle ten terminal tabs, yet architecture,
 
 ## Open-Sourcing the Workflow: SFLanes
 
-To make Lane-Driven Development effortless to adopt in any repository, we decoupled the protocol and tooling from SailFish and open-sourced a zero-dependency CLI: **SFLanes** (`sailfish-lanes` on npm).
+To make Lane-Driven Development effortless to adopt in any repository, we decoupled the protocol and tooling from SailFish and open-sourced a zero-dependency CLI: **SFLanes** (`lane-driven` on npm).
 
 Two design choices reflect how real repositories work:
 
@@ -117,7 +117,7 @@ Two design choices reflect how real repositories work:
 Supports English and Chinese (`en` / `zh`) with opt-in modules. Install once globally to get the short `sfl` command:
 
 ```bash
-npm i -g sailfish-lanes
+npm i -g lane-driven
 
 # 1. Initialize the collaboration protocol (choose language, modules, and editors)
 sfl init
@@ -129,10 +129,10 @@ sfl lanes
 sfl doctor
 ```
 
-Want to try it without installing globally? Run `npx sailfish-lanes init`.
+Want to try it without installing globally? Run `npx lane-driven init`.
 
 - **GitHub**: https://github.com/ysyx2008/lane-driven-development
-- **npm**: https://www.npmjs.com/package/sailfish-lanes
+- **npm**: https://www.npmjs.com/package/lane-driven
 
 ---
 

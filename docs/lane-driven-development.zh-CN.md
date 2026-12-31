@@ -105,7 +105,7 @@ Git 的分支本身没有“父子关系”。一旦你从 `develop` 切出 `fea
 
 ## 我们把这套实践开源了：SFLanes
 
-为了让其他项目和开发者也能零门槛用上「泳道式编程」，我们把这套从 SailFish 提炼出来的规范与工具链彻底解耦，做成了一个零依赖的开源 CLI 工具：**SFLanes**（npm 包名 `sailfish-lanes`）。
+为了让其他项目和开发者也能零门槛用上「泳道式编程」，我们把这套从 SailFish 提炼出来的规范与工具链彻底解耦，做成了一个零依赖的开源 CLI 工具：**SFLanes**（npm 包名 `lane-driven`）。
 
 在设计它时，我们坚持了两个特别贴近真实工程场景的原则：
 
@@ -117,7 +117,7 @@ Git 的分支本身没有“父子关系”。一旦你从 `develop` 切出 `fea
 支持中英双语（`zh` / `en`）和按需组合模块，全局安装一次后，在任意 Git 仓库里即可使用短命令 `sfl`：
 
 ```bash
-npm i -g sailfish-lanes
+npm i -g lane-driven
 
 # 1. 初始化泳道式协作规范（交互式选择语言、模块与目标编辑器）
 sfl init
@@ -129,10 +129,10 @@ sfl lanes
 sfl doctor
 ```
 
-如果只想先试用、不想全局安装，也可以直接运行 `npx sailfish-lanes init`。
+如果只想先试用、不想全局安装，也可以直接运行 `npx lane-driven init`。
 
 - **GitHub 仓库**：https://github.com/ysyx2008/lane-driven-development
-- **npm 主页**：https://www.npmjs.com/package/sailfish-lanes
+- **npm 主页**：https://www.npmjs.com/package/lane-driven
 
 ---
 

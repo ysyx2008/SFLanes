@@ -32,10 +32,10 @@ Once initialized, you don't need to memorize a complex CLI—**your agents follo
 
 ```bash
 # Run directly with npx (zero install, zero dependencies added to your repo)
-npx sailfish-lanes init
+npx lane-driven init
 
 # Or install globally for the 3-letter `sfl` command
-npm install -g sailfish-lanes
+npm install -g lane-driven
 sfl init
 ```
 
@@ -124,7 +124,7 @@ Every rule in SFLanes exists to prevent a specific, expensive failure mode in mu
 ### Non-Interactive / Agent-Friendly Example
 
 ```bash
-npx sailfish-lanes init --yes --lang en --branch main \
+npx lane-driven init --yes --lang en --branch main \
   --modules worktree-lanes,batch-tags,spec-driven,ideas-log,review-gate \
   --editors cursor,claude,codex,copilot \
   --json
