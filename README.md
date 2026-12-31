@@ -10,9 +10,9 @@
 > Deep-dive essay: [Lane-Driven Development: From SDD to LDD](docs/lane-driven-development.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ysyx2008/lane-driven-development/main/docs/assets/poolside-lanes.png" width="380" alt="Real poolside view of Lane-Driven Development: parallel agent lanes with explicit status prefixes and isolated Git worktrees" />
+  <img src="https://raw.githubusercontent.com/ysyx2008/lane-driven-development/main/docs/assets/poolside-lanes-en.svg" width="400" alt="Poolside view of Lane-Driven Development: parallel agent lanes with explicit status prefixes and isolated Git worktree indicators" />
   <br />
-  <sub><em>Real poolside view in production: parallel agent lanes with explicit status prefixes (<code>[Review]</code> / <code>[Merged]</code> / <code>[Done]</code>) and isolated Git worktrees.</em></sub>
+  <sub><em>Poolside view in your IDE: parallel agent lanes with explicit status prefixes (<code>[In Progress]</code> / <code>[Confirm]</code> / <code>[Review]</code> / <code>[Merged]</code> / <code>[Done]</code>) and isolated Git worktree indicators.</em></sub>
 </p>
 
 ---

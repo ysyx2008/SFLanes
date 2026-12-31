@@ -65,9 +65,9 @@ At the same time, every session explicitly reports its state in both chat titles
 One CLI command from the poolside shows every active lane, its parent target, ahead/behind counts, dirty files, and current state.
 
 <p align="center">
-  <img src="./assets/poolside-lanes.png" width="380" alt="Real poolside view of parallel agent lanes with status prefixes and isolated Git worktrees" />
+  <img src="./assets/poolside-lanes-en.svg" width="400" alt="Poolside view of parallel agent lanes with status prefixes and isolated Git worktree indicators" />
   <br />
-  <sub><em>Real-world poolside view: dozens of parallel agent sessions with explicit status prefixes and isolated Git worktrees.</em></sub>
+  <sub><em>Poolside view: parallel agent sessions with explicit status prefixes and isolated Git worktree indicators.</em></sub>
 </p>
 
 ### 3. Dual Anti-Entropy Guardrails: SDD + Architectural Boundaries

@@ -10,9 +10,9 @@
 > 深度理念文章：[泳道式编程：从 SDD 到 LDD](docs/lane-driven-development.zh-CN.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ysyx2008/lane-driven-development/main/docs/assets/poolside-lanes.png" width="380" alt="泳道式编程真实效果：左侧一排并行 AI 泳道，自带状态前缀与独立 Git worktree 标记" />
+  <img src="https://raw.githubusercontent.com/ysyx2008/lane-driven-development/main/docs/assets/poolside-lanes-zh.svg" width="400" alt="泳道式编程池边视野示意：左侧一排并行 AI 泳道，自带状态前缀与独立 Git worktree 标记" />
   <br />
-  <sub><em>真实项目中的池边视野：多路 AI 在独立 Git worktree 中并行推进，每条泳道的状态（<code>【待验】</code> / <code>【已合入】</code> / <code>【完成】</code>）一目了然。</em></sub>
+  <sub><em>IDE 中的池边视野：多路 AI 在独立 Git worktree 中并行推进，每条泳道的状态（<code>【进行中】</code> / <code>【待确认】</code> / <code>【待验】</code> / <code>【已合入】</code> / <code>【完成】</code>）一目了然。</em></sub>
 </p>
 
 ---

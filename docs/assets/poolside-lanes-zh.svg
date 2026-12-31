@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 412" width="440" height="412" role="img" aria-label="泳道式编程池边视野示意图：多路并行 AI 会话自带状态前缀与独立 Git worktree 标记">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+    </style>
+    <!-- Small worktree branch icon (gray) -->
+    <g id="wt-gray" fill="none" stroke="#8e8e93" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 1 2 H 5 Q 7 2 7 4 V 7 Q 7 9 9 9 H 12"/>
+      <path d="M 9.5 6.5 L 12 9 L 9.5 11.5"/>
+    </g>
+    <!-- Small worktree/PR branch icon (purple, like Cursor worktree) -->
+    <g id="wt-purple" fill="none" stroke="#a855f7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="3" cy="2.5" r="1.6"/>
+      <circle cx="3" cy="10.5" r="1.6"/>
+      <circle cx="10" cy="10.5" r="1.6"/>
+      <path d="M 3 4.2 V 8.8"/>
+      <path d="M 3 5.5 Q 3 8.5 8.4 10"/>
+    </g>
+  </defs>
+
+  <!-- Sidebar Container -->
+  <rect x="0.75" y="0.75" width="438.5" height="410.5" rx="12" fill="#181818" stroke="#2c2c2e" stroke-width="1.5"/>
+
+  <!-- Repo Header -->
+  <g transform="translate(18, 17)" fill="none" stroke="#9ca3af" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1 3.5 A 1.5 1.5 0 0 1 2.5 2 H 6 L 7.6 4 H 13.5 A 1.5 1.5 0 0 1 15 5.5 V 11.5 A 1.5 1.5 0 0 1 13.5 13 H 2.5 A 1.5 1.5 0 0 1 1 11.5 Z"/>
+  </g>
+  <text x="42" y="29" class="sans" font-size="13.5" font-weight="500" fill="#d4d4d8">my-app</text>
+
+  <!-- Row 1 (Active / Highlighted): 【进行中】 -->
+  <rect x="8" y="42" width="424" height="34" rx="7" fill="#2a2a2c"/>
+  <circle cx="21" cy="57" r="1.4" fill="#d4d4d8"/>
+  <circle cx="25" cy="61" r="1.4" fill="#d4d4d8"/>
+  <circle cx="29" cy="61" r="1.4" fill="#a1a1aa"/>
+  <text x="40" y="63.5" class="sans" font-size="13" font-weight="500" fill="#f4f4f5">【进行中】重构搜索索引</text>
+  <use href="#wt-gray" x="358" y="53"/>
+  <text x="422" y="63.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">2 分钟</text>
+
+  <!-- Row 2: 【待验】 -->
+  <circle cx="25" cy="95" r="2.6" fill="#52525b"/>
+  <text x="40" y="99.5" class="sans" font-size="13" fill="#e4e4e7">【待验】接入 OAuth2 登录</text>
+  <use href="#wt-gray" x="350" y="89"/>
+  <text x="422" y="99.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">18 分钟</text>
+
+  <!-- Row 3: 【待确认】 -->
+  <circle cx="25" cy="131" r="2.6" fill="#52525b"/>
+  <text x="40" y="135.5" class="sans" font-size="13" fill="#e4e4e7">【待确认】账单表结构迁移方案</text>
+  <use href="#wt-gray" x="350" y="125"/>
+  <text x="422" y="135.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">35 分钟</text>
+
+  <!-- Row 4: 【待验】 -->
+  <circle cx="25" cy="167" r="2.6" fill="#52525b"/>
+  <text x="40" y="171.5" class="sans" font-size="13" fill="#e4e4e7">【待验】升级依赖 SDK 到 2.4</text>
+  <use href="#wt-gray" x="358" y="161"/>
+  <text x="422" y="171.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">1 小时</text>
+
+  <!-- Row 5: 【完成】 -->
+  <circle cx="25" cy="203" r="2.6" fill="#52525b"/>
+  <text x="40" y="207.5" class="sans" font-size="13" fill="#d4d4d8">【完成】排查内存泄漏原因</text>
+  <text x="422" y="207.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">2 小时</text>
+
+  <!-- Row 6: 【待验】 with purple branch -->
+  <circle cx="25" cy="239" r="2.6" fill="#52525b"/>
+  <text x="40" y="243.5" class="sans" font-size="13" fill="#e4e4e7">【待验】新增快捷键支持</text>
+  <use href="#wt-purple" x="360" y="232"/>
+  <text x="422" y="243.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">4 小时</text>
+
+  <!-- Row 7: 【已合入】 -->
+  <circle cx="25" cy="275" r="2.6" fill="#52525b"/>
+  <text x="40" y="279.5" class="sans" font-size="13" fill="#d4d4d8">【已合入】暗色主题配色变量</text>
+  <text x="422" y="279.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">1 天</text>
+
+  <!-- Row 8: 【已合入】 -->
+  <circle cx="25" cy="311" r="2.6" fill="#52525b"/>
+  <text x="40" y="315.5" class="sans" font-size="13" fill="#d4d4d8">【已合入】断线缓存重连后自动补发</text>
+  <text x="422" y="315.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">1 天</text>
+
+  <!-- Row 9: 【完成】 -->
+  <circle cx="25" cy="347" r="2.6" fill="#52525b"/>
+  <text x="40" y="351.5" class="sans" font-size="13" fill="#d4d4d8">【完成】核对接口限流文档</text>
+  <text x="422" y="351.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">2 天</text>
+
+  <!-- Row 10: 【已合入】 -->
+  <circle cx="25" cy="383" r="2.6" fill="#52525b"/>
+  <text x="40" y="387.5" class="sans" font-size="13" fill="#d4d4d8">【已合入】处理依赖升级 PR #142、#143</text>
+  <text x="422" y="387.5" text-anchor="end" class="sans" font-size="12" fill="#8e8e93">2 天</text>
+</svg>
