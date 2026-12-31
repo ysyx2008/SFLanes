@@ -1,10 +1,11 @@
 # SFLanes
 
-**A practical workflow protocol & lightweight CLI for running multiple AI coding agents in parallel** — distilled from real-world engineering on [SailFish](https://github.com/ysyx2008/SailFish).
+**Open protocol & lightweight CLI for Lane-Driven Development** — run multiple AI coding agents in parallel with order, distilled from real-world engineering on [SailFish](https://github.com/ysyx2008/SailFish).
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-> **Why "Lanes"?** Running multiple AI agents in parallel works best like lanes in a pool—each agent gets its own isolated Git worktree lane to move at full speed without colliding, while you watch every lane from one status board and merge each one cleanly once verified.
+> **What is Lane-Driven Development?**
+> Parallel multi-agent coding works best like lanes in a swimming pool—**isolated lanes** (each agent runs in its own Git worktree so edits never collide), **poolside visibility** (you shift from writing every line to coaching from one status board with explicit parent-branch targets), **contract guardrails** (SPEC-driven development and architectural boundaries keep large codebases from decaying), and **gated merges** (nothing merges until you verify and say "merge", with batch start/end tags for clean history and easy rollbacks).
 
 ---
 

@@ -1,10 +1,11 @@
 # SFLanes
 
-**让一个人顺畅指挥多路 AI 并行开发的工作流协议与轻量 CLI** —— 沉淀自 [SailFish（旗鱼）](https://github.com/ysyx2008/SailFish) 的真实工程实践。
+**「泳道式编程（Lane-Driven Development）」的开源协议与轻量 CLI** —— 让一个人顺畅指挥多路 AI 并行开发，沉淀自 [SailFish（旗鱼）](https://github.com/ysyx2008/SailFish) 的真实工程实践。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-> **为什么叫 Lanes（泳道）？** 多路 AI 并行开发最像泳池里的多条泳道——每个 Agent 独占一条隔离的 Git worktree 泳道全速推进、绝不串道互踩，你站在池边通过统一看板一眼看清每条泳道的进度，验完哪条就优雅合入哪条。
+> **什么是「泳道式编程（Lane-Driven Development）」？**
+> 多路 AI 并行开发最像泳池里的多条泳道——**分道不串道**（每个 Agent 独占一条隔离的 Git worktree 泳道全速推进，绝不互相踩文件）、**池边看全局**（人从“亲自下水写每行代码”转变为“站在池边当总教练”，通过统一看板一眼掌握每条泳道的状态与归属）、**契约防乱游**（SPEC 驱动 + 架构护栏守住大型项目边界）、**验完再收网**（人工验收说「合」才合并，打起止标签可追溯可回滚）。
 
 ---
 
