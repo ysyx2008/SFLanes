@@ -134,7 +134,7 @@ Pick only what fits your project (**Core principles** are always included):
 | `worktree-lanes` | Running 2+ agents in parallel without file collisions (recommended default) |
 | `batch-tags` | Clear start/end merge range markers for easy auditing and clean reverts |
 | `spec-driven` | Medium/large repos enforcing SDD (Spec-First, align on drift, periodic audits) |
-| `arch-guardrails` | Medium/large repos preventing OOP boundary rot (no hardcoded dispatch, module `AGENTS.md`, CI guardrail tests) |
+| `arch-guardrails` | Medium/large repos preventing boundary rot (no hardcoded dispatch, module `AGENTS.md`, CI guardrail tests) |
 | `ideas-log` | Capturing mid-task product ideas without derailing work, auto-reconciled on ship |
 | `review-gate` | Requiring independent code review (or honest structured self-review) before delivery |
 
