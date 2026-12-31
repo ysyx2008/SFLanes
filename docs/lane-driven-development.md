@@ -116,7 +116,7 @@ To make Lane-Driven Development effortless to adopt in any repository, we decoup
 Two design choices reflect how real repositories work:
 
 1. **AI-native overwrite protection**: Instead of clobbering your existing `AGENTS.md` or injecting ugly comment blocks, `lane-driven` writes directly only when a file is missing or empty. If you already have docs, it stages incoming templates into `.agents/.sflanes-pending/` and prints a prompt so **your own AI can perform a semantic merge** without losing your existing team conventions.
-2. **One protocol, every editor**: Root `AGENTS.md` is the single source of truth. Initialization automatically generates thin pointers for **Cursor / Grok Build, Claude Code, GitHub Copilot, Windsurf, and Gemini CLI** so every tool reads the same playbook.
+2. **One protocol, thin pointers across tools**: Root `AGENTS.md` is the single source of truth, with optional thin pointers for different editors and CLI agents. The full multi-lane poolside workflow is battle-tested in **Grok Build / Cursor**; see the README for current tool support and caveats for single-thread CLI agents.
 
 ### Try It in Three Commands
 

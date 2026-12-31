@@ -19,12 +19,12 @@
 
 ## The Problem It Solves
 
-As soon as you run 2–4 Cursor, Claude Code, or Codex sessions in parallel on the same repository, five things break quickly:
+As soon as you run 2–4 AI coding sessions in parallel on the same repository, five things break quickly:
 1. **Agents step on each other's files**: Shared working trees mix uncommitted edits together, making commits risky and rollbacks painful.
 2. **You lose track of which chat is where**: Half an hour in, you can't tell which agent is waiting on a design decision, which is ready to review, and which is stuck.
 3. **Accidental or misdirected merges**: Sub-tasks get merged straight into `main` before review, or agents guess the wrong target branch after switching machines.
 4. **Docs rot and drift**: Design docs go stale and mislead future agents; `AGENTS.md`, `CLAUDE.md`, and `.cursor/rules/` diverge over time.
-5. **Tool lock-in**: Switching between Cursor, Claude Code, and Codex breaks your collaboration habits.
+5. **Tool lock-in**: Switching between AI IDEs or CLI agents breaks your collaboration habits.
 
 **`lane-driven` packages this human-agent collaboration workflow into a modular protocol plus a zero-dependency CLI board.**
 
@@ -150,17 +150,16 @@ Pick only what fits your project (**Core principles** are always included):
 | `ideas-log` | Capturing mid-task product ideas without derailing work, auto-reconciled on ship |
 | `review-gate` | Requiring independent code review (or honest structured self-review) before delivery |
 
-### Editor Compatibility Matrix
+### IDE & Agent Support
 
-Built purely on standard Markdown and native Git (pure files, no Windows symlink issues)—works with Python, Go, Rust, Node, Electron, or any stack:
+The protocol itself uses only standard Markdown and native Git (plain files, no Windows symlink issues) and is stack-agnostic. However, the **full multi-lane "poolside view" experience depends on whether your IDE natively supports parallel sessions and worktrees**:
 
-| Tool / Editor | Protocol Entry | Skills Loading | Notes |
+| Tool / IDE | Verification Status | Protocol Entry | LDD Experience |
 |---|---|---|---|
-| **Cursor / Grok Build** | `AGENTS.md` + `.cursor/rules/sflanes.mdc` | `.agents/skills/` & `.claude/skills/` | Optional automatic chat-title status prefixes |
-| **Claude Code** | `CLAUDE.md` (thin pointer) | `.claude/skills/<name>/SKILL.md` | Full workflow via status line + `lane ls` |
-| **OpenAI Codex CLI / OpenCode** | Native `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | Great fit for terminal multi-worktree lanes |
-| **GitHub Copilot (VS Code)** | `AGENTS.md` + `.github/copilot-instructions.md` | On-demand via `.agents/skills/` | Full workflow via status line + `lane ls` |
-| **Windsurf / Gemini CLI** | `AGENTS.md` + optional `.windsurf/rules/` / `GEMINI.md` | On-demand via `.agents/skills/` | Full workflow via status line + `lane ls` |
+| **Grok Build / Cursor** | **Battle-tested** | `AGENTS.md` + `.cursor/rules/sflanes.mdc` | **Full LDD experience**: native multi-session sidebar, Git worktree isolation, and automatic chat-title status prefixes (`[In Progress]` / `[Confirm]` / `[Review]`). LDD was built and refined here. |
+| **Codex (App / CLI) / OpenCode** | **Untested (likely works)** | Native `AGENTS.md` + `.agents/skills/` | Protocol and multi-worktree flow should work in theory (especially in multi-task/worktree setups), though not yet end-to-end tested by the author. Poolside visibility relies on status lines + `lane ls`. |
+| **GitHub Copilot (VS Code) / Windsurf / Gemini CLI** | **Untested (protocol compatible)** | `AGENTS.md` + editor thin pointer | Rules and skills load cleanly, while parallel lane orchestration depends on your own multi-window setup + `lane ls`. |
+| **Single-thread CLI agents (e.g. default Claude Code)** | **Limited fit for multi-lane** | `CLAUDE.md` (thin pointer) | Without a native multi-session sidebar, single-thread terminal workflows cannot deliver the core poolside parallel experience out of the box (unless you manually juggle multiple terminals/tmux + `lane ls`). Single-lane discipline (SDD, guardrails, parent-branch tracking, gated merges) still applies. |
 
 ## License
 

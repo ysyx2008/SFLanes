@@ -19,12 +19,12 @@
 
 ## 它解决什么痛点？
 
-当你同时开着 2–4 个 Cursor / Claude Code / Codex 对话一起写代码时，很快会撞上这 5 件事：
+当你同时开着 2–4 路 AI 对话在同一个仓库里并行写代码时，很快会撞上这 5 件事：
 1. **互相踩文件**：几个 AI 在同一个目录改代码，未提交的改动搅成一团，谁也不敢提交、谁也回滚不了。
 2. **忘了哪一路走到哪了**：聊了半小时，分不清哪个窗口在等你拍板、哪个已经做完等你验收、哪个卡住了。
 3. **AI 擅自合代码或合错分支**：子任务没验完就被合进 `main`，或者换台电脑/接手队友分支后 AI 瞎猜合入目标。
 4. **文档越写越废**：设计方案写完就过期，AI 照着过时文档瞎改；`CLAUDE.md`、`.cursor/rules/`、`AGENTS.md` 各写一份，越维护越分裂。
-5. **换个工具就失灵**：上午用 Cursor、下午用 Claude Code、晚上在终端跑 Codex，协作习惯完全接不上。
+5. **换个工具就失灵**：换个 AI IDE 或终端 Agent，之前磨合好的协作习惯完全接不上。
 
 **`lane-driven` 把这套跑通了的“多路并行人机协作习惯”打包成了开箱即用的规范 + 极简看板工具。**
 
@@ -151,17 +151,16 @@ npx lane-driven init --yes --lang zh --branch develop \
 | `ideas-log` | 开发中常冒出新点子，希望集中收容并在实现后自动闭环 |
 | `review-gate` | 希望新功能交付前强制过一遍独立代码审查或结构化自审 |
 
-### 编辑器兼容矩阵
+### IDE 与 Agent 支持情况
 
-`lane-driven` 只依赖标准 Markdown 与原生 Git（纯文件生成，无 Windows 符号链接坑），不限编程语言与技术栈：
+`lane-driven` 协议本身只依赖标准 Markdown 与原生 Git（纯文件生成，无 Windows 符号链接坑），不限编程语言与技术栈；但**「多泳道并行 + 池边一眼扫全局」的完整体验，取决于工具本身是否原生支持多会话并行与 worktree**：
 
-| 工具 / 编辑器 | 规范入口 | 技能加载 | 差异说明 |
+| 工具 / IDE | 实测状态 | 规范入口 | 泳道体验说明 |
 |---|---|---|---|
-| **Cursor / Grok Build** | `AGENTS.md` + `.cursor/rules/sflanes.mdc` | `.agents/skills/` & `.claude/skills/` | 支持自动同步聊天标题状态前缀 |
-| **Claude Code** | `CLAUDE.md`（薄指针） | `.claude/skills/<name>/SKILL.md` | 状态行 + `lane ls` 完整闭环 |
-| **OpenAI Codex CLI / OpenCode** | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 终端多路 worktree 体验极佳 |
-| **GitHub Copilot (VS Code)** | `AGENTS.md` + `.github/copilot-instructions.md` | 按需读取 `.agents/skills/` | 状态行 + `lane ls` 完整闭环 |
-| **Windsurf / Gemini CLI** | `AGENTS.md` + 可选 `.windsurf/rules/` / `GEMINI.md` | 按需读取 `.agents/skills/` | 状态行 + `lane ls` 完整闭环 |
+| **Grok Build / Cursor** | **已实战验证** | `AGENTS.md` + `.cursor/rules/sflanes.mdc` | **完整泳道体验**：原生多会话侧边栏 + Git worktree 隔离 + 自动同步聊天标题状态前缀（`【进行中】`/`【待确认】`/`【待验】`），整套协议即在此环境下长期打磨成型。 |
+| **Codex（App / CLI）/ OpenCode** | **未实测（理论可行）** | 原生 `AGENTS.md` + `.agents/skills/` | 协议本身与多 worktree 流程理论上跑得通（尤其是带多任务/worktree 能力的形态），但作者尚未做完整实测；全局视野主要靠回复状态行 + `lane ls`。 |
+| **GitHub Copilot (VS Code) / Windsurf / Gemini CLI** | **未实测（协议兼容）** | `AGENTS.md` + 对应薄指针 | 规范与技能文件可正常读取，但并行泳道的池边视野取决于你自己的多窗口管理 + `lane ls`。 |
+| **单线程终端 Agent（如默认用法的 Claude Code）** | **不适合多泳道并行** | `CLAUDE.md`（薄指针） | 缺少原生多会话侧边栏与状态面板，单线程形态下基本用不出「多路并行 + 池边指挥」的核心价值（除非手动开多终端 / tmux 配合 `lane ls`）；仅其中的单路纪律（SDD、架构护栏、父分支记录、验收再合）仍可复用。 |
 
 ## 许可协议
 
